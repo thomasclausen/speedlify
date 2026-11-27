@@ -1,8 +1,16 @@
-node_modules
-.log
-_site
-_data/results/*
-_data/results-last-runs.json
-package-lock.json
+node_modules/
+_site/
+report.json
 .env
-.cache
+.env.*
+!.env.example
+.cache/
+.claude/
+.DS_Store
+.log/
+_data/results/
+_data/results-last-runs.json
+
+# Measurements are retained by Netlify cache and can also be committed locally.
+logs/*.ndjson
+!logs/runs.ndjson

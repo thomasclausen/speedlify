@@ -1,46 +1,63 @@
 {
-  "name": "speedlify",
+  "name": "speedlify2",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "clean": "rm -rf _data/results/* && rm -rf .log && rm -rf _site",
-    "test-pages": "node run-tests",
-    "build": "npx @11ty/eleventy --quiet",
-    "start": "npx @11ty/eleventy --quiet --serve",
-    "zip-results": "node zip-results.js",
-    "build-production": "npm run test-pages && npm run build && npm run zip-results"
-  },
-  "keywords": [
-    "performance",
-    "lighthouse"
-  ],
-  "author": {
-    "name": "Zach Leatherman",
-    "email": "zachleatherman@gmail.com",
-    "url": "https://zachleat.com/"
-  },
+  "description": "Measure web performance metrics across a list of sites and compare them over time. Static output.",
+  "type": "module",
   "license": "MIT",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "measure": "node ./scripts/measure.mjs",
+    "test-pages": "npm run measure",
+    "backfill": "node ./bin/speedlify.js backfill",
+    "report": "node ./bin/speedlify.js report",
+    "reindex": "node ./bin/speedlify.js reindex",
+    "build": "npm run report && buildawesome --quiet",
+    "start": "npm run report && buildawesome --serve --quiet --incremental",
+    "build-production": "node ./scripts/build-netlify.mjs",
+    "migrate:legacy": "node ./scripts/migrate-legacy.mjs",
+    "zip-results": "node ./scripts/zip-results.mjs",
+    "check": "node ./bin/speedlify.js check",
+    "list": "node ./bin/speedlify.js list",
+    "test": "node --test \"test/*.test.js\"",
+    "clean": "node ./bin/speedlify.js prune",
+    "purge": "node ./scripts/purge-excluded.mjs",
+    "prune:filmstrips": "node ./scripts/prune-filmstrips.mjs",
+    "reset": "node ./scripts/reset.mjs",
+    "check:companies": "node ./scripts/check-companies.mjs"
+  },
+  "devDependencies": {
+    "@awesome.me/buildawesome": "4.0.0-alpha.10",
+    "@axe-core/puppeteer": "^4.14.0",
+    "axe-core": "^4.14.0",
+    "chrome-launcher": "^1.2.2",
+    "lighthouse": "^13.6.0",
+    "lightningcss": "^1.33.0",
+    "puppeteer-core": "^25.16.0",
+    "puppeteer": "^25.19.0",
+    "cross-zip": "^4.1.0",
+    "jpeg-js": "^0.4.4"
+  },
+  "dependencies": {
+    "@11ty/font-awesome": "^2.0.0",
+    "@zachleat/solar-eclipse-toggle": "^2.2.1",
+    "@zachleat/table-of-contents": "^2.0.0",
+    "simple-icons": "^16.36.0",
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "allowScripts": {
+    "puppeteer": true
+  },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zachleat/speedlify.git"
+    "url": "git+https://github.com/thomasclausen/speedlify.git"
   },
-  "bugs": {
-    "url": "https://github.com/zachleat/speedlify/issues"
-  },
-  "homepage": "https://github.com/zachleat/speedlify#readme",
-  "dependencies": {
-    "@11ty/eleventy": "0.11.0",
-    "@11ty/eleventy-cache-assets": "^2.0.3",
-    "byte-size": "^7.0.0",
-    "chartist": "^0.11.4",
-    "cross-zip": "^3.1.0",
-    "dotenv": "^8.2.0",
-    "fast-glob": "^3.2.4",
-    "lodash": "^4.17.15",
-    "node-fetch": "^2.6.0",
-    "performance-leaderboard": "^3.1.6",
-    "short-hash": "^1.0.0",
-    "speedlify-score": "^1.0.2"
-  }
+  "homepage": "https://github.com/thomasclausen/speedlify#readme"
 }

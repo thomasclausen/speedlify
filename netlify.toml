@@ -11,7 +11,21 @@ package = "./plugins/keep-data-cache"
     Access-Control-Allow-Origin = "*"
 
 [[redirects]]
-  from = "https://speedlify.netlify.app"
-  to = "https://www.speedlify.dev"
+  from = "/gotcha-dynamicweb/"
+  to = "/group/gotcha-dynamicweb/"
   status = 301
-  force = true
+
+[[redirects]]
+  from = "/gotcha-umbraco/"
+  to = "/group/gotcha-umbraco/"
+  status = 301
+
+[[redirects]]
+  from = "/side-projects/"
+  to = "/group/side-projects/"
+  status = 301
+
+[[redirects]]
+  from = "/thomasclausen.dk/"
+  to = "/group/thomasclausen/"
+  status = 301

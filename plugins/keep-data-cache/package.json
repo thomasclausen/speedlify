@@ -1,0 +1,7 @@
+{
+  "name": "speedlify-keep-data-cache",
+  "version": "2.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "index.js"
+}
